@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Welcome to Brrrgrrr</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url('setting.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;  0height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+ 
+    /* Optional dark overlay */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .welcome-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding-top: 120px;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      color: #ffcc00;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.3rem;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 15px;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      background-color: #e63946;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #ff5722;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dark overlay -->
+  <div class="overlay"></div>
+
+  <!-- Welcome content -->
+  <div class="welcome-content">
+    <h1>🍔 Welcome to Brrrgrrr!</h1>
+    <p>CRAFT YOUR DREAM BURGER</p>
+    <div class="dining-container">
+  <h2>🍽🏠 Select Your Dining Option</h2>
+  <div class="dining-buttons">
+    <label class="dining-box">
+      <input type="radio" name="dining" value="Dine In">
+      <span>Dine In</span>
+    </label>
+    <label class="dining-box">
+      <input type="radio" name="dining" value="Take Out">
+      <span>Take Out</span>
+    </label>
+  </div>
+</div>
+
+    <a href="brrrgrrr.html" class="btn">🛠 Build Your Own Burger</a>
+    <a href="cart.html" class="btn">🛒 View Cart</a>
+  </div>
+  <script>
+  // Save selected dining option to localStorage
+  const diningRadios = document.querySelectorAll('input[name="dining"]');
+  diningRadios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      localStorage.setItem("diningOption", radio.value);
+    });
+  });
+</script>
+
+</body>
+</html>

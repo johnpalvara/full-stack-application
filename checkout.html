@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout - Brrrgrrr</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    form {
+      max-width: 400px;
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #fffbe6;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, textarea, button {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      font-size: 1rem;
+    }
+    h2 {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="checkout-form">
+
+  <h2>📦 Proceed to Checkout</h2>
+  <p><strong>Dining Option:</strong> <span id="diningDisplay"></span></p>
+
+  <!-- Full Name -->
+  <div class="form-group">
+    <label for="custName">👤 Full Name:</label>
+    <input type="text" id="custName" placeholder="Enter your name" required>
+  </div>
+
+  <!-- Mobile Number -->
+  <div class="form-group">
+    <label for="custMobile">📞 Mobile Number:</label>
+    <input type="tel" id="custMobile" placeholder="Enter mobile number" required>
+  </div>
+
+  <!-- Address -->
+  <div class="form-group">
+    <label for="custAddress">📍 Delivery Address:</label>
+    <textarea id="custAddress" placeholder="Enter your address" rows="3" required></textarea>
+  </div>
+
+  <!-- Payment Method -->
+  <div class="form-group">
+    <label>💳 Select Payment Method:</label><br>
+    <label><input type="radio" name="payment" value="UPI"> UPI</label>
+    <label><input type="radio" name="payment" value="Card"> Card</label>
+    <label><input type="radio" name="payment" value="Cash"> Cash on Delivery</label>
+  </div>
+
+  <!-- Place Order Button -->
+  <button onclick="placeOrder()">✅ Place My Order</button>
+  <!-- UPI Section -->
+<div id="upi-section" style="display: none; margin-top: 20px;">
+  <h3>📱 Scan UPI QR</h3>
+  <p>Scan the code below to complete your UPI payment:</p>
+  <img src="UPIscanner.jpg" alt="UPI QR Code" style="width: 200px; height: 200px;" />
+  <br><br>
+  <button onclick="confirmUPIPayment()">💰 Confirm UPI Payment</button>
+</div>
+
+<!-- Card Section -->
+<div id="card-section" style="display: none; margin-top: 20px;">
+  <h3>💳 Enter Card Details</h3>
+  <input type="text" placeholder="Card Number" maxlength="16" /><br><br>
+  <input type="text" placeholder="Expiry Date (MM/YY)" maxlength="5" /><br><br>
+  <input type="password" placeholder="CVV" maxlength="3" /><br><br>
+  <button onclick="confirmCardPayment()">💰 Confirm Payment</button>
+</div>
+<script>
+  document.getElementById("diningDisplay").textContent =
+    localStorage.getItem("diningOption") || "Not Selected";
+</script>
+<script src="app.js"></script>
+</body>
+</html>

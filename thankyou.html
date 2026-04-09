@@ -1,0 +1,71 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thank You - Brrrgrrr</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      text-align: center;
+      background-color: #fff7e6;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #e07a5f;
+    }
+    p {
+      font-size: 1.3rem;
+      margin-top: 20px;
+    }
+    .emoji {
+      font-size: 3rem;
+      margin-top: 10px;
+    }
+    .home-btn {
+      margin-top: 30px;
+    }
+    .home-btn button {
+      padding: 12px 25px;
+      font-size: 1rem;
+      border: none;
+      background-color: #81b29a;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .home-btn button:hover {
+      background-color: #6da88a;
+    }
+  </style>
+</head>
+<body>
+  <h1>Thank You for Your Order! 🎉</h1>
+  <div class="thankyou-container">
+  <h2>🍽 Dining Option</h2>
+  <p class="dining-style"><span id="displayDiningOption">Loading...</span></p>
+</div>
+  <p>Your Brrrgrrr burger is being crafted with love and sauces! 🍔💛</p>
+  <div class="emoji">👨‍🍳🍟🥤</div>
+
+  <div class="home-btn">
+    <a href="brrrgrrr.html" onclick="resetAllData()">
+      <button>Build Another Burger 🔄</button>
+    </a>
+  </div>
+  <script>
+  function resetAllData() {
+    localStorage.removeItem("brrrgrrrCart");
+    // You can also reset other things if needed
+  }
+</script>
+<script>
+  const dining = localStorage.getItem("diningOption") || "Not selected";
+  document.getElementById("displayDiningOption").textContent = dining;
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login / Signup - Brrrgrrr 🍔</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff3e0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .auth-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ff9800;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #ff9800;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .toggle {
+      text-align: center;
+      margin-top: 10px;
+      cursor: pointer;
+      color: #1976d2;
+    }
+
+    .toggle:hover {
+      text-decoration: underline;
+    }
+
+    .message {
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .error {
+      color: red;
+    }
+
+    .success {
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-box">
+    <h2 id="formTitle">Login</h2>
+
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="submitForm()">Login</button>
+
+    <div class="toggle" onclick="toggleForm()">Don't have an account? Sign up</div>
+    <div class="message" id="responseMsg"></div>
+  </div>
+
+  <script>
+    let isLogin = true;
+
+    function toggleForm() {
+      isLogin = !isLogin;
+      document.getElementById("formTitle").innerText = isLogin ? "Login" : "Sign Up";
+      document.querySelector("button").innerText = isLogin ? "Login" : "Sign Up";
+      document.querySelector(".toggle").innerText = isLogin
+        ? "Don't have an account? Sign up"
+        : "Already have an account? Login";
+      document.getElementById("responseMsg").innerText = "";
+    }
+
+    async function submitForm() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const responseMsg = document.getElementById("responseMsg");
+
+      if (!username || !password) {
+        responseMsg.innerText = "Please fill in all fields.";
+        responseMsg.className = "message error";
+        return;
+      }
+
+      const endpoint = isLogin ? "/login" : "/signup";
+
+      try {
+        const res = await fetch(`http://127.0.0.1:5000${endpoint}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+        responseMsg.innerText = data.message;
+
+        if (res.ok && data.success) {
+          responseMsg.className = "message success";
+          if (isLogin) {
+            setTimeout(() => {
+              window.location.href = "index.html";  // 🔁 Go to index.html after login
+            }, 1000);
+          } else {
+            toggleForm(); // Go to login mode after successful signup
+          }
+        } else {
+          responseMsg.className = "message error";
+        }
+      } catch (error) {
+        console.error("Auth error:", error);
+        responseMsg.innerText = "Server error. Try again later.";
+        responseMsg.className = "message error";
+      }
+    }
+  </script>
+
+</body>
+</html>

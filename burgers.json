@@ -1,0 +1,39 @@
+[
+  {
+    "id": 1,
+    "name": "Custom Non-Veg Burger",
+    "ingredients": [
+      "Bun",
+      "Patty",
+      "Sauce",
+      "Cheese",
+      "Lettuce",
+      "Bun",
+      "Patty",
+      "Cheese",
+      "Lettuce",
+      "Tomato",
+      "Sauce",
+      "Paneer",
+      "Capsicum"
+    ],
+    "price": 255,
+    "category": "non-veg"
+  },
+  {
+    "id": 2,
+    "name": "Custom Non-Veg Burger",
+    "ingredients": [
+      "Bun",
+      "Capsicum",
+      "Fish Meat",
+      "Omlet",
+      "Lettuce",
+      "Cheese",
+      "Patty",
+      "Bun"
+    ],
+    "price": 205,
+    "category": "non-veg"
+  }
+]

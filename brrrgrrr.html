@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brrrgrrr - Build Your Burger</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>🍔 Brrrgrrr - Build Your Own Burger</h1>
+
+    <div class="builder">
+        <!-- 🍞 Burger Bun Section -->
+<h2>Choose Your Bun 🍞:</h2>
+<div class="ingredient-grid"> 
+
+  <div class="ingredient-card">
+    <span>Brioche Bun – ₹60</span>
+    <div>
+      <button onclick="addIngredient('Brioche Bun', 60,'bun')">+</button>
+      <span id="count-Brioche Bun" class="ingredient-counter" data-name="Brioche Bun">0</span>
+      <button onclick="removeIngredient('Brioche Bun', 60)">−</button>
+    </div>
+  </div>
+
+  <div class="ingredient-card">
+    <span>Multigrain Bun – ₹65</span>
+    <div>
+      <button onclick="addIngredient('Multigrain Bun', 65,'bun')">+</button>
+      <span id="count-Multigrain Bun" class="ingredient-counter" data-name="Multigrain Bun">0</span>
+      <button onclick="removeIngredient('Multigrain Bun', 65)">−</button>
+    </div>
+  </div>
+
+  <div class="ingredient-card">
+    <span>Sesame Seed Bun – ₹55</span>
+    <div>
+      <button onclick="addIngredient('Sesame Seed Bun', 55,'bun')">+</button>
+      <span id="count-Sesame Seed Bun" class="ingredient-counter" data-name="Sesame Seed Bun">0</span>
+      <button onclick="removeIngredient('Sesame Seed Bun', 55)">−</button>
+    </div>
+  </div>
+
+  <div class="ingredient-card">
+    <span>Butter Toasted Bun – ₹70</span>
+    <div>
+      <button onclick="addIngredient('Butter Toasted Bun', 70,'bun')">+</button>
+      <span id="count-Butter Toasted Bun" class="ingredient-counter" data-name="Butter Toasted Bun">0</span>
+      <button onclick="removeIngredient('Butter Toasted Bun', 70)">−</button>
+    </div>
+  </div>
+
+  <div class="ingredient-card">
+    <span>Charcoal Bun – ₹75</span>
+    <div>
+      <button onclick="addIngredient('Charcoal Bun', 75,'bun')">+</button>
+      <span id="count-Charcoal Bun" class="ingredient-counter" data-name="Charcoal Bun">0</span>
+      <button onclick="removeIngredient('Charcoal Bun', 75)">−</button>
+    </div>
+  </div>
+
+  <div class="ingredient-card">
+    <span>Pretzel Bun – ₹80</span>
+    <div>
+      <button onclick="addIngredient('Pretzel Bun', 80,'bun')">+</button>
+      <span id="count-Pretzel Bun" class="ingredient-counter" data-name="Pretzel Bun">0</span>
+      <button onclick="removeIngredient('Pretzel Bun', 80)">−</button>
+    </div>
+  </div>
+
+</div>
+
+        <!-- Ingredient Section Starts -->
+<div class="ingredient-section">
+
+  <!-- Category Labels -->
+  <div class="ingredient-labels">
+    <span class="veg-label">🟢 Veg Ingredients</span>
+    <span class="nonveg-label">🔴 Non-Veg Ingredients</span>
+  </div>
+  <div class="ingredient-grid two-columns-columns">
+  <!-- Veg Ingredients Column -->
+  <div class="column veg-column">
+    <div class="ingredient-card veg">
+      <span>2× Spicy Paneer – ₹90</span>
+      <div>
+        <button onclick="addIngredient('2× Spicy Paneer', 90,'veg')">+</button>
+        <span id="count-2× Spicy Paneer" class="ingredient-counter" data-name="2× Spicy Paneer">0</span>
+        <button onclick="removeIngredient('2× Spicy Paneer', 90)">-</button>
+      </div>
+    </div>
+    <div class="ingredient-card veg">
+      <span>Crispy Veg Cutlet – ₹70</span>
+      <div>
+        <button onclick="addIngredient('Crispy Veg Cutlet', 70,'veg')">+</button>
+        <span id="count-Crispy Veg Cutlet" class="ingredient-counter" data-name="Crispy Veg Cutlet">0</span>
+        <button onclick="removeIngredient('Crispy Veg Cutlet', 70)">-</button>
+      </div>
+    </div>
+    <div class="ingredient-card veg">
+      <span>Cheese Corn Patty – ₹80</span>
+      <div>
+        <button onclick="addIngredient('Cheese Corn Patty', 80,'veg')">+</button>
+        <span id="count-Cheese Corn Patty" class="ingredient-counter" data-name="Cheese Corn Patty">0</span>
+        <button onclick="removeIngredient('Cheese Corn Patty', 80)">-</button>
+      </div>
+    </div>
+    <div class="ingredient-card veg">
+      <span>Aloo Tikki – ₹60</span>
+      <div>
+        <button onclick="addIngredient('Aloo Tikki', 60,'veg')">+</button>
+        <span id="count-Aloo Tikki" class="ingredient-counter" data-name="Aloo Tikki">0</span>
+        <button onclick="removeIngredient('Aloo Tikki', 60)">-</button>
+      </div>
+    </div>
+    <div class="ingredient-card veg">
+      <span>Soya Masala Patty – ₹75</span>
+      <div>
+        <button onclick="addIngredient('Soya Masala Patty', 75,'veg')">+</button>
+        <span id="count-Soya Masala Patty" class="ingredient-counter" data-name="Soya Masala Patty">0</span>
+        <button onclick="removeIngredient('Soya Masala Patty', 75)">-</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Veg Ingredients Column -->
+  <div class="column nonveg-column">
+    <div class="ingredient-card nonveg">
+      <span>Grilled Chicken – ₹80</span>
+      <div>
+        <button onclick="addIngredient('Grilled Chicken', 80,'nonveg')">+</button>
+        <span id="count-Grilled Chicken" class="ingredient-counter" data-name="Grilled Chicken">0</span>
+        <button onclick="removeIngredient('Grilled Chicken', 80)">-</button>
+      </div>
+    </div>
+    <div class="ingredient-card nonveg">
+      <span>Angus Beef – ₹120</span>
+      <div>
+        <button onclick="addIngredient('Angus Beef', 120,'nonveg')">+</button>
+        <span id="count-Angus Beef" class="ingredient-counter" data-name="Angus Beef">0</span>
+        <button onclick="removeIngredient('Angus Beef', 120)">-</button>
+      </div>
+    </div>
+    <div class="ingredient-card nonveg">
+      <span>Double Chicken – ₹100</span>
+      <div>
+        <button onclick="addIngredient('Double Chicken', 100,'nonveg')">+</button>
+        <span id="count-Double Chicken" class="ingredient-counter" data-name="Double Chicken">0</span>
+        <button onclick="removeIngredient('Double Chicken', 100)">-</button>
+      </div>
+    </div>
+    <div class="ingredient-card nonveg">
+      <span>Smoked BBQ Chicken – ₹110</span>
+      <div>
+        <button onclick="addIngredient('Smoked BBQ Chicken', 110,'nonveg')">+</button>
+        <span id="count-Smoked BBQ Chicken" class="ingredient-counter" data-name="Smoked BBQ Chicken">0</span>
+        <button onclick="removeIngredient('Smoked BBQ Chicken', 110)">-</button>
+      </div>
+    </div>
+    <div class="ingredient-card nonveg">
+      <span>Peri-Peri Chicken Patty – ₹95</span>
+      <div>
+        <button onclick="addIngredient('Peri-Peri Chicken Patty', 95,'nonveg')">+</button>
+        <span id="count-Peri-Peri Chicken Patty " class="ingredient-counter" data-name="Peri-Peri Chicken Patty">0</span>
+        <button onclick="removeIngredient('Peri-Peri Chicken Patty', 95)">-</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+  <!-- Choose Your Cheese -->
+  <h2>Choose Your Cheese🧀:</h2>
+  <div class="ingredient-grid two-columns">
+    <div class="ingredient-card veg">
+      <span>Cheddar – ₹40</span>
+      <div>
+        <button onclick="addIngredient('Cheddar', 40,'cheese')">+</button>
+        <span id="count-Cheddar" class="ingredient-counter" data-name="Cheddar">0</span>
+        <button onclick="removeIngredient('Cheddar', 40)">-</button>
+      </div>
+    </div>
+
+    <div class="ingredient-card veg">
+      <span>Mozzarella – ₹45</span>
+      <div>
+        <button onclick="addIngredient('Mozzarella', 45,'cheese')">+</button>
+        <span id="count-Mozzarella" class="ingredient-counter" data-name="Mozzarella">0</span>
+        <button onclick="removeIngredient('Mozzarella', 45)">-</button>
+      </div>
+    </div>
+
+    <div class="ingredient-card veg">
+      <span>Pepper Jack – ₹50</span>
+      <div>
+        <button onclick="addIngredient('Pepper Jack', 50,'cheese')">+</button>
+        <span id="count-Pepper Jack" class="ingredient-counter" data-name="Pepper Jack">0</span>
+        <button onclick="removeIngredient('Pepper Jack', 50)">-</button>
+      </div>
+    </div>
+    <div class="ingredient-card veg">
+  <span>Truffle Cheese – ₹55</span>
+  <div>
+    <button onclick="addIngredient('Truffle Cheese', 55,'cheese')">+</button>
+    <span id="count-Truffle Cheese" class="ingredient-counter" data-name="Truffle Cheese">0</span>
+    <button onclick="removeIngredient('Truffle Cheese', 55)">-</button>
+  </div>
+</div>
+  </div>
+</div>
+<!-- Ingredient Section Ends -->
+</div>
+<!-- 🥫 Sauces Section -->
+<div class="ingredient-section">
+  <h2>Choose Your Sauce🥫:</h2>
+  <div class="ingredient-grid">
+    <div class="ingredient-card">
+      <span>Classic Mayo – ₹15</span>
+      <div>
+        <button onclick="addIngredient('Classic Mayo', 15,'sauce')">+</button>
+        <span id="count-Classic Mayo" class="ingredient-counter" data-name="Classic Mayo">0</span>
+        <button onclick="removeIngredient('Classic Mayo', 15)">-</button>
+      </div>
+    </div>
+   
+    <div class="ingredient-card">
+      <span>Chipotle Sauce – ₹20</span>
+      <div>
+        <button onclick="addIngredient('Chipotle Sauce', 20,'sauce')">+</button>
+        <span id="count-Chipotle Sauce" class="ingredient-counter" data-name="Chipotle Sauce">0</span>
+        <button onclick="removeIngredient('Chipotle Sauce', 20)">-</button>
+      </div>
+    </div>
+   
+    <div class="ingredient-card">
+      <span>Spicy Mustard – ₹18</span>
+      <div>
+        <button onclick="addIngredient('Spicy Mustard', 18,'sauce')">+</button>
+        <span id="count-Spicy Mustard" class="ingredient-counter" data-name="Spicy Mustard">0</span>
+        <button onclick="removeIngredient('Spicy Mustard', 18)">-</button>
+      </div>
+    </div>
+   
+    <div class="ingredient-card">
+      <span>Garlic Aioli – ₹22</span>
+      <div>
+        <button onclick="addIngredient('Garlic Aioli', 22,'sauce')">+</button>
+        <span id="count-Garlic Aioli" class="ingredient-counter" data-name="Garlic Aioli">0</span>
+        <button onclick="removeIngredient('Garlic Aioli', 22)">-</button>
+      </div>
+    </div>
+   
+    <div class="ingredient-card">
+      <span>Cheese Burst Sauce – ₹25</span>
+      <div>
+        <button onclick="addIngredient('Cheese Burst Sauce', 25,'sauce')">+</button>
+        <span id="count-Cheese Burst Sauce" class="ingredient-counter" data-name="Cheese Burst Sauce">0</span>
+        <button onclick="removeIngredient('Cheese Burst Sauce', 25)">-</button>
+      </div>
+    </div>
+    <div class="ingredient-card">
+  <span>Truffle Mayo – ₹30</span>
+  <div>
+    <button onclick="addIngredient('Truffle Mayo', 30,'sauce')">+</button>
+    <span id="count-Truffle Mayo" class="ingredient-counter" data-name="Truffle Mayo">0</span>
+    <button onclick="removeIngredient('Truffle Mayo', 30)">-</button>
+  </div>
+</div>
+  </div>
+</div>
+<!-- 🧅🍗 Toppings Section -->
+<div class="ingredient-section">
+  <h2>Choose Your Toppings:</h2>
+
+  <div class="side-by-side-toppings">
+   
+    <!-- 🌱 Veg Toppings -->
+    <div class="toppings-column">
+      <h3>Veg Toppings</h3>
+
+      <div class="ingredient-card veg">
+        <span>Tomato Slices🍅 – ₹10</span>
+        <div>
+          <button onclick="addIngredient('Tomato Slices', 10,'topping')">+</button>
+          <span id="count-Tomato Slices" class="ingredient-counter" data-name="Tomato Slices">0</span>
+          <button onclick="removeIngredient('Tomato Slices', 10)">-</button>
+        </div>
+      </div>
+
+      <div class="ingredient-card veg">
+        <span>Onion Rings🧅 – ₹12</span>
+        <div>
+          <button onclick="addIngredient('Onion Rings', 12,'topping')">+</button>  
+          <span id="count-Onion Rings" class="ingredient-counter" data-name="Onion Rings">0</span>
+          <button onclick="removeIngredient('Onion Rings', 12)">-</button>
+        </div>
+      </div>
+
+      <div class="ingredient-card veg">
+        <span>Lettuce🥬 – ₹8</span>
+        <div>
+          <button onclick="addIngredient('Lettuce', 8,'topping')">+</button>
+          <span id="count-Lettuce" class="ingredient-counter" data-name="Lettuce">0</span>
+          <button onclick="removeIngredient('Lettuce', 8)">-</button>
+        </div>
+      </div>
+
+      <div class="ingredient-card veg">
+        <span>Pickles🥒 – ₹10</span>
+        <div>
+          <button onclick="addIngredient('Pickles', 10,'topping')">+</button>
+          <span id="count-Pickles" class="ingredient-counter" data-name="Pickles">0</span>
+          <button onclick="removeIngredient('Pickles', 10)">-</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🍗 Non-Veg Toppings -->
+    <div class="toppings-column">
+      <h3>Non-Veg Toppings</h3>
+
+      <div class="ingredient-card nonveg">
+        <span>Bacon Bits🥓 – ₹25</span>
+        <div>
+          <button onclick="addIngredient('Bacon Bits', 25,'topping')">+</button>
+          <span id="count-Bacon Bits" class="ingredient-counter" data-name="Bacon Bits">0</span>
+          <button onclick="removeIngredient('Bacon Bits', 25)">-</button>
+        </div>
+      </div>
+
+      <div class="ingredient-card nonveg">
+        <span>Grilled Chicken Shreds🍗 – ₹30</span>
+        <div>
+          <button onclick="addIngredient('Grilled Chicken Shreds', 30,'topping')">+</button>
+          <span id="count-Grilled Chicken Shreds" class="ingredient-counter" data-name="Grilled Chicken Shreds">0</span>
+          <button onclick="removeIngredient('Grilled Chicken Shreds', 30)">-</button>
+        </div>
+      </div>
+
+      <div class="ingredient-card nonveg">
+        <span>Spicy Chicken Crumble🍗 – ₹28</span>
+        <div>
+          <button onclick="addIngredient('Spicy Chicken Crumble', 28,'topping')">+</button>
+          <span id="count-Spicy Chicken Crumble" class="ingredient-counter" data-name="Spicy Chicken Crumble">0</span>
+          <button onclick="removeIngredient('Spicy Chicken Crumble', 28)">-</button>
+        </div>
+      </div>
+
+      <div class="ingredient-card nonveg">
+        <span>Roasted Sausage🌭 – ₹32</span>
+        <div>
+          <button onclick="addIngredient('Roasted Sausage', 32,'topping')">+</button>
+          <span id="count-Roasted Sausage" class="ingredient-counter" data-name="Roasted Sausage">0</span>
+          <button onclick="removeIngredient('Roasted Sausage', 32)">-</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+        <!-- Burger Preview Section -->
+         
+        <div id="burgerPreview">
+  <h2>🍔 Your Burger:</h2>
+  <img src="burger.jpg" alt="Your burger" style="max-width: 90%; width: 300px; border-radius: 10px;">
+
+  <h3>🍟 Ingredients Selected:</h3>
+  <div id="ingredientList"><em>None</em></div>
+
+  <h3>Total: ₹<span id="totalPrice">0</span></h3>
+
+  <button onclick="addToCart()">🛒 Add to Cart</button>
+  <button onclick="resetSelection()">❌ Reset</button>
+</div>
+</div>
+</div>
+</div>
+ 
+  <a href="cart.html" class="go-to-cart-btn">
+    <button>Go to Cart ➡</button>
+  </a>
+  <script src="app.js"></script>
+</body>
+</html>

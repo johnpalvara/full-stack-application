@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart - Brrrgrrr</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🛒 Your Brrrgrrr Order</h1>
+
+  <div class="container">
+    <h2>🍔 Ingredients in Your Burger:</h2>
+    <ul id="cartItems"></ul>
+
+    <h3>Total Price: ₹<span id="cartTotal">0</span></h3>
+
+    <button onclick="clearCart()">🗑️ Clear Cart</button>
+    <a href="brrrgrrr.html"><button>← Edit Your Burger</button></a>
+    <a href="checkout.html"><button>Proceed to Checkout ✅</button></a>
+    
+    <!-- ⭐ New Button to go to Manage Burgers Page -->
+    <a href="manage_burger.html"><button>📋 Manage Burgers</button></a>
+  </div>
+
+  <script>
+    const cartData = JSON.parse(localStorage.getItem("brrrgrrrCart")) || { ingredients: [], total: 0 };
+    const itemList = document.getElementById("cartItems");
+    const total = document.getElementById("cartTotal");
+
+    function updateCartDisplay() {
+      itemList.innerHTML = "";
+
+      if (cartData.ingredients.length === 0) {
+        itemList.innerHTML = "<em>No items in cart</em>";
+      } else {
+        cartData.ingredients.forEach((item, index) => {
+          const li = document.createElement("li");
+          li.innerHTML = `
+            <div class="cart-item">
+              <div class="cart-name">${item.name}</div>
+              <div class="cart-details">
+                ₹${item.price} × ${item.quantity}
+                <button onclick="updateQuantity(${index}, 1)">+</button>
+                <button onclick="updateQuantity(${index}, -1)">−</button>
+              </div>
+            </div>
+          `;
+          itemList.appendChild(li);
+        });
+      }
+
+      const totalAmount = cartData.ingredients.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      total.textContent = totalAmount;
+      cartData.total = totalAmount;
+      localStorage.setItem("brrrgrrrCart", JSON.stringify(cartData));
+    }
+
+    function updateQuantity(index, delta) {
+      const item = cartData.ingredients[index];
+      item.quantity += delta;
+
+      if (item.quantity <= 0) {
+        cartData.ingredients.splice(index, 1);
+      }
+
+      updateCartDisplay();
+    }
+
+    function clearCart() {
+      localStorage.removeItem("brrrgrrrCart");
+      location.reload();
+    }
+
+    updateCartDisplay(); // Initial render
+  </script>
+  <script src="app.js"></script>
+
+</body>
+</html>
